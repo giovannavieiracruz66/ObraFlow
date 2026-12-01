@@ -305,7 +305,7 @@ function openProjectDetail(id) {
           <h2 style="color:white;font-size:24px;font-weight:800;margin:8px 0 4px;letter-spacing:-0.02em;">${project.name}</h2>
           <p style="color:rgba(255,255,255,0.7);font-size:14px;">${client?.name || '—'} • ${project.city} • ${project.category}</p>
         </div>
-        <div style="display:flex;gap:8px;position:relative;z-index:1;">
+        <div class="obra-hero-actions" style="display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1;">
           <button class="btn btn-outline" style="color:white;border-color:rgba(255,255,255,0.3);" onclick="openEditProjectModal('${id}')">Editar</button>
           ${!['concluida','cancelada'].includes(project.status) ? `
           <button class="btn btn-outline" style="color:#34d399;border-color:rgba(52,211,153,0.5);" onclick="finalizeProject('${id}')">
@@ -315,7 +315,7 @@ function openProjectDetail(id) {
           <button class="btn" style="background:white;color:var(--primary-800);" onclick="openNewMeasurementModal('${id}')">+ Medição</button>
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px;position:relative;z-index:1;">
+      <div class="obra-hero-kpis" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px;position:relative;z-index:1;">
         ${[
           ['Valor Contratado', fmt.currency(project.contractValue), 'white'],
           ['Recebido', fmt.currency(fin.received), '#34d399'],
@@ -324,7 +324,7 @@ function openProjectDetail(id) {
         ].map(([l, v, c]) => `
           <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:14px 16px;">
             <div style="font-size:10px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;">${l}</div>
-            <div style="font-size:20px;font-weight:800;color:${c};">${v}</div>
+            <div class="obra-hero-kpi-value" style="font-size:20px;font-weight:800;color:${c};">${v}</div>
           </div>
         `).join('')}
       </div>
