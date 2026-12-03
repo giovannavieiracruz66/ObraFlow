@@ -8,7 +8,7 @@
 // ==========================================
 
 const Store = (() => {
-  const TABLES = ['clients', 'projects', 'measurements', 'budgets', 'financial', 'orders', 'order_receipts', 'notifications', 'project_services', 'measurement_services', 'suppliers', 'material_categories', 'materials', 'payments', 'purchase_requests', 'project_materials'];
+  const TABLES = ['clients', 'projects', 'measurements', 'budgets', 'financial', 'orders', 'order_receipts', 'notifications', 'project_services', 'measurement_services', 'suppliers', 'material_categories', 'materials', 'payments', 'purchase_requests', 'project_materials', 'usina_insumos', 'usina_tracos', 'usina_entradas', 'usina_producoes', 'usina_expedicoes'];
   let cache = {};
 
   function camelize(str) { return str.replace(/_([a-z0-9])/g, (_, c) => c.toUpperCase()); }
@@ -121,7 +121,8 @@ const Store = (() => {
     gestor_contratos: 'Gestor de Contratos',
     gestor_orcamentos: 'Gestor de Orçamentos',
     financeiro: 'Financeiro',
-    suprimentos: 'Suprimentos'
+    suprimentos: 'Suprimentos',
+    usina: 'Usina (operador)'
   };
 
   function getRole() {
