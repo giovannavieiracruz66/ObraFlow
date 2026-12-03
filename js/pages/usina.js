@@ -222,7 +222,7 @@ function openUsinaProducaoModal() {
       <div style="margin:18px 0 8px;font-weight:700;font-size:14px;">Quanto foi usado de cada insumo</div>
       <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">O esperado vem do traço. Informe o que realmente foi usado.</div>
       <div class="table-wrapper"><table>
-        <thead><tr><th>INSUMO</th><th style="text-align:right;">ESPERADO</th><th style="width:160px;">USADO *</th><th style="text-align:right;">DESVIO</th></tr></thead>
+        <thead><tr><th>INSUMO</th><th style="text-align:right;">ESPERADO</th><th style="width:160px;min-width:110px;">USADO *</th><th style="text-align:right;">DESVIO</th></tr></thead>
         <tbody id="up-rows"></tbody>
       </table></div>
       <div class="form-group" style="margin-top:14px;"><label class="form-label">Operador</label><input class="form-control" id="up-operator" value="${_uEsc(meta.name || '')}"></div>
@@ -241,7 +241,7 @@ function openUsinaProducaoModal() {
       return `<tr>
         <td class="td-main">${_uEsc(_uInsumoName(it.insumoId))}</td>
         <td style="text-align:right;white-space:nowrap;" data-esp="${it.insumoId}" data-val="${esp}">${_uNum(esp)} ${_uEsc(_uInsumoUnit(it.insumoId))}</td>
-        <td><input class="form-control" type="number" step="0.001" min="0" data-ins="${it.insumoId}" value="${prev[it.insumoId] ?? ''}" placeholder="${_uNum(esp)}"></td>
+        <td><input class="form-control" style="min-width:96px;" type="number" step="0.001" min="0" inputmode="decimal" data-ins="${it.insumoId}" value="${prev[it.insumoId] ?? ''}" placeholder="${_uNum(esp)}"></td>
         <td style="text-align:right;" data-dev="${it.insumoId}">—</td>
       </tr>`;
     }).join('');

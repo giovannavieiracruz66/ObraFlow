@@ -505,3 +505,7 @@
 @media (max-width: 480px) {
   .obra-hero-kpis { grid-template-columns: 1fr !important; }
 }
+
+/* Valores dos indicadores: nunca quebram no meio do número */
+.dashboard-kpis .kpi-value,
+.fin-kpis .kpi-value { white-space: nowrap; word-break: normal; font-size: clamp(15px, 1.25vw, 26px); }
