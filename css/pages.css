@@ -479,3 +479,29 @@
   .form-grid { grid-template-columns: 1fr; }
   .form-grid-3 { grid-template-columns: 1fr; }
 }
+
+/* Usina: indicadores e colunas no celular */
+@media (max-width: 1024px) {
+  .usina-kpis { grid-template-columns: repeat(2, 1fr) !important; }
+  .usina-row { grid-template-columns: 1fr !important; }
+}
+
+/* =========================================
+   CELULAR (até 768px)
+   ========================================= */
+@media (max-width: 768px) {
+  .page-header { flex-wrap: wrap; gap: 12px; }
+  .page-header-actions { flex-wrap: wrap; width: 100%; }
+  .obra-detail-header { padding: 20px; }
+  .obra-hero-actions { width: 100%; }
+  .obra-hero-kpis { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  .obra-hero-kpi-value { font-size: 17px !important; white-space: nowrap; }
+  .kpi-value { font-size: 17px; white-space: nowrap; word-break: normal; }
+  .header-search { flex: 1; min-width: 0; }
+  .header-search input, #global-search { width: 100%; min-width: 0; }
+  .global-search-results { width: calc(100vw - 32px); }
+}
+
+@media (max-width: 480px) {
+  .obra-hero-kpis { grid-template-columns: 1fr !important; }
+}

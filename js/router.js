@@ -19,7 +19,8 @@ const Pages = {
   materiais: renderMateriais,
   fornecedores: renderFornecedores,
   pagamentos: renderPagamentos,
-  usuarios: renderUsuarios
+  usuarios: renderUsuarios,
+  usina: renderUsina
 };
 
 // Guarda de rota: perfis com acesso restrito só podem ver as páginas listadas.
@@ -29,7 +30,7 @@ const ROLE_PAGES = {
   gestor: null,
   portaria: ['almoxarifado-dashboard', 'almoxarifado-previsao', 'almoxarifado-recebimento', 'almoxarifado-historico'],
   // Diretoria: visão executiva de tudo, exceto Almoxarifado (operacional) e Gerenciar Usuários.
-  diretoria: ['dashboard', 'obras', 'medicoes', 'orcamentos', 'financeiro', 'clientes', 'cronograma', 'relatorios', 'notificacoes'],
+  diretoria: ['dashboard', 'obras', 'medicoes', 'orcamentos', 'financeiro', 'clientes', 'cronograma', 'relatorios', 'notificacoes', 'usina'],
   // Gestor de Contratos: execução da obra + almoxarifado.
   gestor_contratos: ['dashboard', 'obras', 'medicoes', 'cronograma', 'clientes', 'notificacoes', 'almoxarifado-dashboard', 'almoxarifado-previsao', 'almoxarifado-recebimento', 'almoxarifado-historico', 'materiais', 'fornecedores'],
   // Gestor de Orçamentos: fase comercial + obras já convertidas.
@@ -38,7 +39,9 @@ const ROLE_PAGES = {
   financeiro: ['dashboard', 'financeiro', 'medicoes', 'relatorios', 'orcamentos', 'notificacoes', 'pagamentos'],
   // Suprimentos: pagamentos e fornecedores. Sem Dashboard, porque ele mostra
   // valores de venda (orçamentos e faturamento) que não são desse perfil.
-  suprimentos: ['pagamentos', 'fornecedores', 'notificacoes']
+  suprimentos: ['pagamentos', 'fornecedores', 'notificacoes'],
+  // Usina: o operador lança entradas de insumo, produção e expedição.
+  usina: ['usina']
 };
 
 // Páginas restritas ao Administrador mesmo dentro de perfis "acesso completo"
